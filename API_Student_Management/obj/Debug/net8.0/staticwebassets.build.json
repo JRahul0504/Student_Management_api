@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "SUfGSgovWIz6fMBWcStPHbHa1Evfs2lgUNOJJ8odvvc=",
+  "Source": "API_Student_Management",
+  "BasePath": "_content/API_Student_Management",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
