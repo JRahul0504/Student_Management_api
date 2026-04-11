@@ -18,8 +18,6 @@ namespace API_Student_Management.Validators
             RuleFor(s => s.Course)
                 .NotEmpty().WithMessage("Course is required.")
                 .MaximumLength(50).WithMessage("Course cannot exceed 50 characters.");
-            RuleFor(s => s.CreatedDate)
-                .LessThanOrEqualTo(DateTime.UtcNow).WithMessage("Created date cannot be in the future.");
         }
     }
 }

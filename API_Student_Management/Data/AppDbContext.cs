@@ -10,7 +10,7 @@ namespace API_Student_Management.Data
         {
 
         }
-        public DbSet<Student>? Students { get; set; } = null;
+        public DbSet<Student>? Students { get; set; }
         public DbSet<User>? Users { get; set; }
 
     }
