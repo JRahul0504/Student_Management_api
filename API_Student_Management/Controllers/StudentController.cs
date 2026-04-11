@@ -1,73 +1,50 @@
-﻿using AutoMapper;
+﻿using API_Student_Management.Models;
+using API_Student_Management.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using API_Student_Management.DTOs;
-using API_Student_Management.Models;
-using API_Student_Management.Repositories;
 
-namespace API_Student_Management.Contollers
+namespace API_Student_Management.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     public class StudentController : ControllerBase
     {
-        private readonly IStudentRepository _repo;
-        private readonly IMapper _mapper;
-        public StudentController(IStudentRepository repo, IMapper mapper)
+        private readonly IStudentService _service;
+
+        public StudentController(IStudentService service)
         {
-            this._repo = repo;
-            this._mapper = mapper;
+            _service = service;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
-        {
-            var students = await _repo.GetAll();
-            return Ok(_mapper.Map<IEnumerable<StudentDto>>(students));
-        }
+            => Ok(await _service.GetAll());
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
-        {
-            var student = await _repo.GetById(id);
-
-            if (student == null)
-            {
-                return NotFound();
-            }
-
-            return Ok(_mapper.Map<StudentDto>(student));
-        }
+            => Ok(await _service.GetById(id));
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateStudentDto dto)
+        public async Task<IActionResult> Add(Student student)
         {
-            var student = _mapper.Map<Student>(dto);
-            await _repo.Add(student);
-            return Ok(student);
+            await _service.Add(student);
+            return Ok();
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, CreateStudentDto dto)
+        public async Task<IActionResult> Update(int id, Student student)
         {
-            var student = await _repo.GetById(id);
-            if (student == null)
-            {
-                return NotFound();
-            }
-            _mapper.Map(dto, student);
-            await _repo.Update(student);
-            return Ok(student);
+            if (id != student.Id)
+                return BadRequest("ID mismatch");
+
+            await _service.Update(student);
+            return Ok();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var student = await _repo.GetById(id);
-            if (student == null)
-            {
-                return NotFound();
-            }
-            await _repo.Delete(id);
+            await _service.Delete(id);
             return Ok();
         }
     }

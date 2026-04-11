@@ -1,7 +1,13 @@
+# Visual Studio
+.vs/
+
+# Build folders
 bin/
 obj/
-.vs/
-logs/
+
+# User files
 *.user
 *.suo
-*.log
+
+# Logs
+logs/
