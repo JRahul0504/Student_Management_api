@@ -1,6 +1,6 @@
 # 🎓 Student Management System API
 
-A **production-ready ASP.NET Core Web API** for managing student data with secure authentication, clean architecture practices, and industry-standard tools.
+A **production-ready ASP.NET Core Web API** for managing student data with secure authentication, clean architecture, and industry-standard practices.
 
 ---
 
@@ -15,6 +15,7 @@ A **production-ready ASP.NET Core Web API** for managing student data with secur
 * 🛡️ Global Exception Handling Middleware
 * 📊 Serilog Logging
 * 📘 Swagger API Documentation
+* 🧠 **Service Layer (Business Logic Separation)** ✅ NEW
 
 ---
 
@@ -51,17 +52,33 @@ Swashbuckle.AspNetCore
 ```
 StudentManagementAPI
 │
-├── Controllers
-├── Models
-├── DTOs
-├── Data
-├── Repository
-├── Middleware
-├── Mapping
-├── Validators
+├── Controllers        → Handle HTTP Requests
+├── Services           → Business Logic Layer ✅ NEW
+├── Repositories       → Data Access Layer
+├── Models             → Database Entities
+├── DTOs               → Data Transfer Objects
+├── Data               → DbContext
+├── Middleware         → Global Exception Handling
+├── Mapping            → AutoMapper Profiles
+├── Validators         → FluentValidation Rules
+├── Migrations         → EF Core Database Changes ✅ IMPORTANT
 ├── appsettings.json
 └── Program.cs
 ```
+
+---
+
+# 🔁 Architecture Flow (NEW 🔥)
+
+```
+Controller → Service → Repository → Database
+```
+
+👉 This ensures:
+
+* Clean separation of concerns
+* Maintainable & scalable code
+* Industry-standard architecture
 
 ---
 
@@ -82,7 +99,7 @@ Update `appsettings.json`:
 
 ```json
 "ConnectionStrings": {
-  "Default": "Server=.;Database=StudentDB;Trusted_Connection=True;TrustServerCertificate=True"
+  "Constr": "Server=.;Database=StudentDB;Trusted_Connection=True;TrustServerCertificate=True"
 }
 ```
 
@@ -178,6 +195,7 @@ Global exception middleware handles:
 * Middleware Pipeline
 * JWT Authentication Flow
 * Repository Pattern
+* **Service Layer Pattern** ✅ NEW
 * Dependency Injection
 * Clean Code Practices
 
@@ -189,9 +207,9 @@ This project demonstrates:
 
 * Real-world API development
 * Secure authentication using JWT
-* Clean architecture with separation of concerns
+* Layered Architecture (Controller → Service → Repository)
 * Logging and exception handling
-* Unit testing readiness
+* Scalable and maintainable design
 
 ---
 
@@ -214,5 +232,3 @@ This project demonstrates:
 # ⭐ Support
 
 If you like this project, give it a ⭐ on GitHub!
-
----
